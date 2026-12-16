@@ -1,94 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arcade Alley — Play Something</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I DON'T KNOW | Games</title>
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 <style>
-:root{--bg:#090d18;--panel:#111a2b;--panel2:#17233a;--text:#eef4ff;--muted:#9aa9c3;--blue:#36c5ff;--purple:#9b75ff;--line:#263650}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#20254d 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#090d18eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top{max-width:1250px;margin:auto;padding:16px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:900;letter-spacing:-.7px;white-space:nowrap}.logo span{color:var(--blue)}
-.search{flex:1;min-width:210px;position:relative}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 16px 13px 42px;color:var(--text);font-size:15px;outline:none}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #36c5ff22}.search:before{content:"⌕";position:absolute;left:15px;top:7px;font-size:25px;color:var(--muted)}
-.wrap{max-width:1250px;margin:auto;padding:26px 22px 60px}.hero{border:1px solid #34436a;border-radius:22px;padding:28px;background:linear-gradient(110deg,#182b49,#26214c 65%,#172b44);display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.08;margin:0 0 9px;letter-spacing:-1.4px}.hero p{margin:0;color:#c4d1e8}.hero .orb{font-size:76px;filter:drop-shadow(0 10px 20px #0008)}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.chip,.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:650}.chip.active,.chip:hover,.tab.active{color:white;border-color:#4d8ac0;background:#18324a}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:27px 0 13px}.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s;position:relative}.game:hover{transform:translateY(-4px);border-color:#547aa8;box-shadow:0 12px 30px #0005}.thumb{height:112px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative}.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d1b55,transparent)}.game-info{padding:11px 12px}.game-title{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:var(--muted);font-size:12px;margin-top:3px}.fav{position:absolute;right:9px;top:8px;z-index:2;border:0;background:#09101dbb;color:white;border-radius:50%;width:31px;height:31px;font-size:17px;cursor:pointer}.empty{padding:30px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);text-align:center;grid-column:1/-1}
-footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);text-align:center;font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#02050bd9;z-index:10;padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.dialog{width:min(850px,100%);background:var(--panel);border:1px solid #3a4b6d;border-radius:20px;overflow:hidden;box-shadow:0 24px 80px #0009}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}.dialog-head h3{margin:0}.close{border:0;background:var(--panel2);color:white;border-radius:9px;padding:8px 12px;cursor:pointer}.playarea{padding:24px;text-align:center;min-height:260px;display:grid;place-items:center}.playarea .big{font-size:70px}.playarea p{color:var(--muted);max-width:520px}.playbtn{background:linear-gradient(90deg,var(--blue),var(--purple));color:#07101c;border:0;border-radius:10px;padding:11px 18px;font-weight:850;cursor:pointer}.notice{font-size:12px;color:var(--muted);padding:0 20px 18px}
-@media(max-width:600px){.hero{padding:22px}.hero .orb{font-size:50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:18px 14px 45px}.top{padding:13px 14px}}
+*{box-sizing:border-box}
+body{margin:0;background:#090d19;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a30;border-bottom:2px solid #287bff}
+h1{margin:0;color:#42c5ff;font-size:30px}
+header p{color:#aab9d2;margin-bottom:0}
+main{max-width:1100px;margin:auto;padding:20px}
+input{width:100%;padding:14px;border-radius:10px;background:#18243c;color:white;border:1px solid #405477;margin:15px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+button{padding:10px 15px;border:0;border-radius:9px;background:#263c65;color:white;cursor:pointer}
+button:hover{background:#287bff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
+.card{background:#151f35;border:1px solid #30415f;border-radius:13px;padding:17px;cursor:pointer;text-align:center}
+.card:hover{border-color:#42c5ff;transform:translateY(-3px)}
+.emoji{font-size:42px}
+#player{display:none;margin-top:25px;padding:18px;background:#151f35;border-radius:15px}
+#screen{background:#05080e;border-radius:10px;min-height:250px;display:grid;place-items:center;padding:15px}
+canvas{max-width:100%;background:#07120c}
+#rufflebox{width:100%;min-height:350px}
+#rufflebox ruffle-player{width:100%;height:450px}
+.small{color:#9aabc5;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="logo">ARCADE<span>ALLEY</span> ✦</div><div class="search"><input id="search" placeholder="Search games..." autocomplete="off"></div></div></header>
-<main class="wrap">
-<section class="hero"><div><h1>Pick a game.<br>Make it a good one.</h1><p>A colorful arcade-style game hub for your browser.</p></div><div class="orb">🕹️</div></section>
-<nav class="toolbar" id="categories"></nav>
-<div class="toolbar" style="margin-top:-10px;align-items:center">
-  <label class="chip" style="cursor:pointer">＋ Import game catalog (JSON)<input id="catalogFile" type="file" accept=".json,application/json" hidden></label>
-  <button class="chip" id="exportCatalog">Export catalog</button>
-  <small style="color:var(--muted)">Built to handle 2,000+ entries. Import a real catalog to populate it.</small>
-</div>
-<div class="section-head"><h2 id="heading">Popular games</h2><small id="count"></small></div>
-<section class="grid" id="games"></section>
+<header>
+<h1>I DON'T KNOW 🎮</h1>
+<p>Your browser gaming destination</p>
+</header>
+<main>
+<h2>Find your next game</h2>
+<input id="search" placeholder="Search games...">
+<nav id="categories"></nav>
+<div class="grid" id="games"></div>
+
+<section id="player">
+<h2 id="gameTitle">Game</h2>
+<button onclick="closeGame()">← Back to games</button>
+<div id="screen"></div>
+<p class="small" id="instructions"></p>
+</section>
 </main>
-<footer>Arcade Alley · A customizable game hub. Only add games and embeds you have permission to use.</footer>
-<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="modalTitle">Game</h3><button class="close" id="close">✕ Close</button></div><div class="playarea" id="playarea"></div><div class="notice">This starter template includes sample game cards. Connect each card to a game URL you own or are authorized to embed to make it playable here.</div></div></div>
 <script>
-const games = [
-["2048","🧮","Puzzle","#176b87","#172d63"],["Snake","🐍","Arcade","#176b55","#173c45"],["Tic Tac Toe","⭕","Puzzle","#663e91","#253d73"],["Memory Match","🧠","Puzzle","#a44d79","#49316d"],
-["Space Shooter","🚀","Action","#263f88","#10182e"],["Pixel Racer","🏎️","Racing","#9b4c32","#4b235b"],["Basketball Stars","🏀","Sports","#a65b25","#5b2b42"],["Soccer Skills","⚽","Sports","#237b53","#193d55"],
-["Dungeon Run","🗝️","Adventure","#644b9c","#252a58"],["Tower Defense","🏰","Strategy","#456b9a","#253653"],["Block Builder","🧱","Creative","#a16a35","#57402d"],["Bubble Pop","🫧","Arcade","#277e9b","#573d91"],
-["Chess","♟️","Strategy","#4b647c","#253047"],["Word Search","🔤","Puzzle","#8b6a32","#4e3c6e"],["Snowboard Dash","🏂","Sports","#3c7897","#27365e"],["Zombie Escape","🧟","Action","#55743d","#263c3c"],
-["Drift Legends","🏁","Racing","#9b573d","#49284f"],["Island Quest","🏝️","Adventure","#2e806f","#21445b"],["Fruit Slice","🍉","Arcade","#a34a59","#56335e"],["Mini Golf","⛳","Sports","#3d8b69","#31476b"],
-["Card Solitaire","🃏","Strategy","#466a9b","#292e5d"],["Robot Arena","🤖","Action","#3f7796","#292b61"],["Jewel Match","💎","Puzzle","#4d6fb0","#593d8a"],["Fire & Ice","🔥","Adventure","#a44e38","#344f88"]
+const catalog=[
+{name:"Snake",emoji:"🐍",category:"Arcade",type:"snake"},
+{name:"Flash Player",emoji:"⚡",category:"Flash",type:"flash"},
+{name:"Tic Tac Toe",emoji:"⭕",category:"Puzzle",type:"tic"},
+{name:"Memory Game",emoji:"🧠",category:"Puzzle",type:"memory"},
+{name:"Racing",emoji:"🏎️",category:"Racing",type:"coming"},
+{name:"Space Shooter",emoji:"🚀",category:"Action",type:"coming"},
+{name:"Basketball",emoji:"🏀",category:"Sports",type:"coming"},
+{name:"Adventure",emoji:"🏰",category:"Adventure",type:"coming"}
 ];
-const cats=["All","Arcade","Action","Adventure","Puzzle","Racing","Sports","Strategy","Creative","Favorites"];
-let active="All", favorites=new Set(), recent=[];
-const $=id=>document.getElementById(id);
-function renderCats(){ $("categories").innerHTML=cats.map(c=>`<button class="chip ${active===c?'active':''}" data-cat="${c}">${c==="Favorites"?"★ ":""}${c}</button>`).join("");}
+let category="All";
+const categories=["All","Arcade","Flash","Ports","Action","Racing","Sports","Puzzle","Adventure"];
+const games=document.getElementById("games");
+const search=document.getElementById("search");
+
 function render(){
- const q=$("search").value.trim().toLowerCase();
- let list=games.map((g,i)=>({...{name:g[0],emoji:g[1],cat:g[2],c1:g[3],c2:g[4]},id:i}));
- if(active==="Favorites") list=list.filter(g=>favorites.has(g.id)); else if(active!=="All") list=list.filter(g=>g.cat===active);
- list=list.filter(g=>g.name.toLowerCase().includes(q)||g.cat.toLowerCase().includes(q));
- $("heading").textContent=active==="All"?"Popular games":active==="Favorites"?"Your favorites":active+" games";
- $("count").textContent=`${list.length} games shown · ${games.length} catalog entries`;
- $("games").innerHTML=list.length?list.map(g=>`<article class="game" data-id="${g.id}"><button class="fav" data-fav="${g.id}" aria-label="Favorite">${favorites.has(g.id)?"★":"☆"}</button><div class="thumb" style="--c1:${g.c1||"#176b87"};--c2:${g.c2||"#172d63"}">${g.emoji||"🎮"}</div><div class="game-info"><div class="game-title">${g.name}</div><div class="meta">${g.cat} · ${g.format||"Catalog entry"}</div></div></article>`).join(""):`<div class="empty">No games found. Try another search or category.</div>`;
+let q=search.value.toLowerCase();
+let list=catalog.filter(g=>(category==="All"||g.category===category)&&g.name.toLowerCase().includes(q));
+games.innerHTML=list.map(g=>`<div class="card" onclick="play('${g.type}','${g.name}')"><div class="emoji">${g.emoji}</div><h3>${g.name}</h3><p class="small">${g.category}</p></div>`).join("");
 }
-$("categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;renderCats();render()});
-$("search").addEventListener("input",render);
-$("games").addEventListener("click",e=>{
- let f=e.target.closest("[data-fav]");if(f){let id=+f.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);render();return}
- let card=e.target.closest("[data-id]");if(!card)return;let g=games[+card.dataset.id];recent.unshift(g.name||g[0]);$("modalTitle").textContent=g.name||g[0];
- if(g.url){$("playarea").innerHTML=`<div style="width:100%"><iframe title="Game player" src="${g.url}" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms" allowfullscreen style="width:100%;height:440px;border:0;border-radius:12px;background:#050914"></iframe><p>If the game does not load, its host may block embedding. Use the open-game link instead.</p><a class="playbtn" style="display:inline-block;text-decoration:none" href="${g.url}" target="_blank" rel="noopener">Open game in new tab ↗</a></div>`;}
- else {$("playarea").innerHTML=`<div><div class="big">${g.emoji||g[1]||"🎮"}</div><h2>${g.name||g[0]}</h2><p>This is a catalog entry, not a playable game yet. Add its authorized game URL in an imported JSON catalog.</p></div>`;}
- $("modal").classList.add("open");
-});
-$("close").onclick=()=>$("modal").classList.remove("open");
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("open")});
-function normalizeImported(items){
- if(!Array.isArray(items)) throw new Error("The JSON file must contain an array of games.");
- return items.map((x,i)=>{
-  if(!x || typeof x.name!=="string" || !x.name.trim()) throw new Error(`Game ${i+1} is missing a name.`);
-  const safeUrl = typeof x.url==="string" && /^https:\/\//i.test(x.url) ? x.url : "";
-  return {name:x.name.trim(),emoji:x.emoji||"🎮",cat:x.category||x.cat||"Other",format:x.format||"HTML5",url:safeUrl,c1:x.c1||"#176b87",c2:x.c2||"#172d63"};
- });
+document.getElementById("categories").innerHTML=categories.map(c=>`<button onclick="setCategory('${c}')">${c}</button>`).join("");
+function setCategory(c){category=c;render()}
+search.addEventListener("input",render);
+
+function closeGame(){
+document.getElementById("player").style.display="none";
+document.getElementById("screen").innerHTML="";
 }
-$("catalogFile").addEventListener("change",async e=>{
- const file=e.target.files[0]; if(!file)return;
- try{
-  const imported=normalizeImported(JSON.parse(await file.text()));
-  games.splice(0,games.length,...imported);
-  favorites.clear(); active="All"; renderCats(); render();
-  alert(`Imported ${games.length} game entries.`);
- }catch(err){alert("Could not import catalog: "+err.message);}
- e.target.value="";
-});
-$("exportCatalog").addEventListener("click",()=>{
- const data=games.map(g=>({name:g.name||g[0],emoji:g.emoji||g[1]||"🎮",category:g.cat||g[2]||"Other",format:g.format||"HTML5",url:g.url||""}));
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="arcade-alley-catalog.json";a.click();URL.revokeObjectURL(a.href);
-});
-renderCats();render();
+function play(type,name){
+let p=document.getElementById("player");
+let screen=document.getElementById("screen");
+p.style.display="block";
+document.getElementById("gameTitle").textContent=name;
+screen.innerHTML="";
+document.getElementById("instructions").textContent="";
+if(type==="snake")snake(screen);
+else if(type==="flash")flash(screen);
+else if(type==="tic")tic(screen);
+else if(type==="memory")memory(screen);
+else screen.innerHTML="<h2>Game coming soon!</h2><p>Add a playable game file or authorized game link to enable this title.</p>";
+p.scrollIntoView({behavior:"smooth"});
+}
+function snake(el){
+el.innerHTML='<canvas id="board" width="400" height="400"></canvas><p>Use arrow keys to move. Eat the red food!</p>';
+let c=document.getElementById("board"),ctx=c.getContext("2d");
+let s=[{x:10,y:10}],d={x:1,y:0},food={x:15,y:10},score=0;
+document.onkeydown=e=>{
+if(e.key==="ArrowUp"&&d.y!==1)d={x:0,y:-1};
+if(e.key==="ArrowDown"&&d.y!==-1)d={x:0,y:1};
+if(e.key==="ArrowLeft"&&d.x!==1)d={x:-1,y:0};
+if(e.key==="ArrowRight"&&d.x!==-1)d={x:1,y:0};
+};
+let timer=setInterval(()=>{
+let h={x:s[0].x+d.x,y:s[0].y+d.y};
+if(h.x<0||h.y<0||h.x>=20||h.y>=20||s.some(v=>v.x===h.x&&v.y===h.y)){clearInterval(timer);alert("Game over! Score: "+score);return}
+s.unshift(h);
+if(h.x===food.x&&h.y===food.y){score++;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}
+else s.pop();
+ctx.fillStyle="#07120c";ctx.fillRect(0,0,400,400);
+ctx.fillStyle="#42d879";s.forEach(v=>ctx.fillRect(v.x*20,v.y*20,18,18));
+ctx.fillStyle="red";ctx.fillRect(food.x*20,food.y*20,18,18);
+ctx.fillStyle="white";ctx.fillText("Score: "+score,8,15);
+},120);
+}
+function tic(el){
+let board=["","","","","","","","",""],turn="X";
+el.innerHTML='<h3 id="status">Your turn: X</h3><div id="ticgrid" style="display:grid;grid-template-columns:repeat(3,80px);gap:5px"></div><button onclick="play(\'tic\',\'Tic Tac Toe\')">Restart</button>';
+let grid=document.getElementById("ticgrid");
+board.forEach((v,i)=>{let b=document.createElement("button");b.style.height="80px";b.style.fontSize="28px";b.textContent=v;b.onclick=()=>{if(board[i]||winner())return;board[i]=turn;b.textContent=turn;if(winner())document.getElementById("status").textContent=turn+" wins!";else{turn=turn==="X"?"O":"X";document.getElementById("status").textContent="Your turn: "+turn}};grid.appendChild(b)});
+function winner(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(a=>board[a[0]]&&board[a[0]]===board[a[1]]&&board[a[1]]===board[a[2]])}
+}
+function memory(el){
+let vals=["🍎","🚀","🐸","⭐","🍎","🚀","🐸","⭐"].sort(()=>Math.random()-.5),open=[],matched=0;
+el.innerHTML='<div id="memgrid" style="display:grid;grid-template-columns:repeat(4,65px);gap:8px"></div>';
+let grid=document.getElementById("memgrid");
+vals.forEach(v=>{let b=document.createElement("button");b.style.height="65px";b.style.fontSize="25px";b.textContent="?";b.onclick=()=>{if(b.dataset.done||open.includes(b)||open.length===2)return;b.textContent=v;open.push(b);if(open.length===2){if(open[0].textContent===open[1].textContent){open.forEach(x=>x.dataset.done="1");matched+=2;open=[];if(matched===8)alert("You won!")}else setTimeout(()=>{open.forEach(x=>x.textContent="?");open=[]},650)}};grid.appendChild(b)});
+}
+function flash(el){
+el.innerHTML='<div style="width:100%"><h3>Ruffle Flash Player</h3><p>Upload a legally obtained .swf game file to play it here.</p><input type="file" id="swf" accept=".swf"><div id="rufflebox"></div></div>';
+document.getElementById("swf").onchange=async e=>{
+let file=e.target.files[0];if(!file)return;
+if(!window.RufflePlayer){alert("Ruffle could not load. Check your internet connection.");return}
+let r=window.RufflePlayer.newest();
+let player=r.createPlayer();
+let box=document.getElementById("rufflebox");
+box.innerHTML="";
+box.appendChild(player);
+player.load(URL.createObjectURL(file));
+};
+}
+render();
 </script>
-</body></html>
+</body>
+</html>
